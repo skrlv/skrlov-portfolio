@@ -101,7 +101,13 @@ for (const match of html.matchAll(/\baria-(?:controls|labelledby|describedby)\s*
 }
 
 const content = `${html}\n${files['app.js']}`;
-for (const repo of ['g2-fashion-demo', 'forma-architecture-demo', 'tishe-retreat-demo', 'obekt-design-demo', 'pauza-coffee-demo', 'chisto-cleaning-demo']) {
+const g2Card = html.match(/<section\b[^>]*\bid="g2"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+for (const className of ['project-link', 'preview-link']) {
+  if (!g2Card.includes(`class="${className}" href="https://shopg2.ru/"`)) {
+    errors.push(`G2 storefront link is missing: ${className}`);
+  }
+}
+for (const repo of ['forma-architecture-demo', 'tishe-retreat-demo', 'obekt-design-demo', 'pauza-coffee-demo', 'chisto-cleaning-demo']) {
   const url = `https://skrlv.github.io/${repo}/`;
   if (!content.includes(url)) errors.push(`Project link is missing: ${url}`);
 }
