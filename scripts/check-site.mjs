@@ -111,7 +111,7 @@ for (const repo of ['forma-architecture-demo', 'tishe-retreat-demo', 'obekt-desi
   const url = `https://skrlv.github.io/${repo}/`;
   if (!content.includes(url)) errors.push(`Project link is missing: ${url}`);
 }
-if (!content.includes('https://t.me/skrlov')) errors.push('The supplied Telegram contact is missing.');
+if (!content.includes('https://t.me/playboi_cartll')) errors.push('The supplied Telegram contact is missing.');
 for (const image of expectedPanels.slice(1, -1)) await checkReference(`assets/${image}.jpg`, 'index.html', false);
 
 if (errors.length) {

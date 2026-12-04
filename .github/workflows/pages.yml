@@ -1,4 +1,4 @@
-name: Publish skrlov portfolio to GitHub Pages
+name: Publish ARSAN portfolio to GitHub Pages
 
 on:
   push:
