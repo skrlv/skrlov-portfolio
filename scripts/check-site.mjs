@@ -85,6 +85,11 @@ async function checkReference(reference, from, allowAnchor = true) {
 for (const match of html.matchAll(/(?:^|\s)(?:src|href)\s*=\s*["']([^"']+)["']/g)) {
   await checkReference(match[1], 'index.html');
 }
+for (const match of html.matchAll(/\bsrcset\s*=\s*["']([^"']+)["']/g)) {
+  for (const candidate of match[1].split(',')) {
+    await checkReference(candidate.trim().split(/\s+/)[0], 'index.html');
+  }
+}
 for (const match of files['styles.css'].matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/g)) {
   await checkReference(match[1], 'styles.css', false);
 }

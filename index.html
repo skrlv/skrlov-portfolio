@@ -2,15 +2,15 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#060606" />
-    <title>ARSAN — дизайн и разработка сайтов</title>
+    <title>ARSAN | Дизайн и разработка сайтов</title>
     <meta
       name="description"
       content="Портфолио ARSAN: семь сайтов с индивидуальным дизайном, продуманными сценариями и вниманием к деталям. Посмотрите работы и обсудим ваш проект."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="ARSAN — сайты с характером" />
+    <meta property="og:title" content="ARSAN | Портфолио сайтов" />
     <meta
       property="og:description"
       content="Семь работ. Семь разных характеров. Дизайн и разработка сайтов для вашего бизнеса."
@@ -21,7 +21,7 @@
     />
     <meta
       property="og:image"
-      content="https://skrlv.github.io/skrlov-portfolio/assets/cover.jpg?v=arsan"
+      content="https://skrlv.github.io/skrlov-portfolio/assets/cover.jpg?v=arsan-grid"
     />
     <meta property="og:image:alt" content="ARSAN, портфолио дизайна и разработки сайтов" />
     <meta property="og:image:width" content="1280" />
@@ -30,7 +30,7 @@
     <link rel="icon" href="assets/icon.svg?v=arsan" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/onest/onest-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/onest/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=nurislam-crm" />
+    <link rel="stylesheet" href="styles.css?v=arsan-grid" />
     <script>
       document.documentElement.classList.add("js", "is-loading");
       window.setTimeout(function () {
@@ -39,9 +39,20 @@
         document.getElementById("app")?.removeAttribute("inert");
       }, 4000);
     </script>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=arsan-grid"></script>
   </head>
   <body>
+    <svg class="icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M5 19 18.5 5.5M7.5 5.5h11v11"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="m3 10 18-7-5.2 17-5-5.4L8 17l.4-5.1L17 6.5"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3.5" y="5" width="12" height="14" rx="1"/><path d="M19 5v14"/></symbol>
+      <symbol id="i-select" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+      <symbol id="i-mark" viewBox="0 0 24 24"><path d="M2 19 11.4 4H16L6.6 19Zm9 0L20.4 4H24l-9.4 15Z" fill="currentColor" stroke="none"/></symbol>
+    </svg>
     <div class="loader" id="loader" aria-label="Загрузка портфолио ARSAN">
       <div class="loader-top">
         <span>ПОРТФОЛИО / 2026</span
@@ -49,7 +60,7 @@
       </div>
       <div class="loader-center">
         <div class="loader-word" aria-hidden="true">
-          <span>ARSAN</span><span class="loader-fill">ARSAN</span><i>✳</i>
+          <span>ARSAN</span><span class="loader-fill">ARSAN</span><svg class="ui-icon brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg>
         </div>
         <div
           class="loader-progress"
@@ -65,7 +76,7 @@
       <div class="loader-bottom">
         <span><span id="load-number">00</span> / 100</span
         ><button id="skip-loader" type="button">
-          Пропустить <span aria-hidden="true">↗</span>
+          Пропустить <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg>
         </button>
       </div>
     </div>
@@ -73,8 +84,8 @@
     <div id="app">
       <a class="skip-link" href="#intro-title">Перейти к портфолио</a>
       <header class="site-header">
-        <a class="logo" href="#intro" data-goto="0" aria-label="ARSAN — начало"
-          >ARSAN<span aria-hidden="true">✳</span></a
+        <a class="logo" href="#intro" data-goto="0" aria-label="ARSAN, на главную"
+          >ARSAN<svg class="ui-icon brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg></a
         >
         <span class="header-caption">Дизайн + разработка сайтов</span>
         <a
@@ -82,7 +93,7 @@
           href="https://t.me/playboi_cartll"
           target="_blank"
           rel="noopener noreferrer"
-          >Обсудить проект <span aria-hidden="true">↗</span></a
+          >Обсудить проект <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plane"></use></svg></a
         >
       </header>
 
@@ -104,30 +115,29 @@
                     ><span class="mono">ВЫБРАННЫЕ РАБОТЫ / 2026</span>
                   </div>
                   <h1 class="signature" id="intro-title" tabindex="-1">
-                    ARSAN<span aria-hidden="true">✳</span>
+                    ARSAN<svg class="ui-icon brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg>
                   </h1>
                   <div class="intro-bottom">
                     <h2>Сайты, которые<br /><span>хочется открыть.</span></h2>
                     <div class="intro-description">
-                      <p>
-                        Выразительный дизайн.<br />Понятные сценарии. Внимание к
-                        деталям.
-                      </p>
-                      <a class="text-button" href="#g2" data-goto="1"
-                        >Посмотреть работы <span aria-hidden="true">↗</span></a
-                      >
-                    </div>
-                    <div class="intro-count">
-                      <strong>07</strong
-                      ><span>работ<br />разных характеров</span>
+                      <p>От архитектурного бюро до сервиса аренды с собственной CRM.</p>
+                      <a class="text-button" href="#g2" data-goto="1">Все семь работ <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg></a>
                     </div>
                   </div>
-                  <div class="intro-baseline">
-                    <span class="mono">ВНИЗ — ЗНАЧИТ ДАЛЬШЕ</span
-                    ><span class="scroll-symbol" aria-hidden="true"
-                      >↓ <i></i> →</span
-                    >
-                  </div>
+                  <nav class="intro-projects" aria-label="Быстрый переход к проектам">
+                    <a class="project-tile" href="#forma" data-goto="2" aria-label="К проекту Форма">
+                      <img src="assets/previews/forma-tile.webp" width="480" height="214" alt="" decoding="async" />
+                      <span>Форма<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-forward"></use></svg></span>
+                    </a>
+                    <a class="project-tile" href="#obekt" data-goto="4" aria-label="К проекту Объект">
+                      <img src="assets/previews/obekt-tile.webp" width="480" height="214" alt="" decoding="async" />
+                      <span>Объект<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-forward"></use></svg></span>
+                    </a>
+                    <a class="project-tile" href="#nurislam" data-goto="7" aria-label="К проекту Nurislam">
+                      <img src="assets/previews/nurislam-tile.webp" width="480" height="214" alt="" decoding="async" />
+                      <span>Nurislam<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-forward"></use></svg></span>
+                    </a>
+                  </nav>
                 </div>
               </section>
 
@@ -144,14 +154,14 @@
                       <ul class="tags" aria-label="Особенности проекта">
                         <li>Каталог</li><li>Выбор размера</li><li>Корзина</li>
                       </ul>
-                      <a class="project-link" href="https://shopg2.ru/" target="_blank" rel="noopener noreferrer">Открыть shopg2.ru <span aria-hidden="true">↗</span></a>
+                      <a class="project-link" href="https://shopg2.ru/" target="_blank" rel="noopener noreferrer">Открыть shopg2.ru <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></a>
                     </div>
                     <figure class="project-figure">
                       <a class="preview-link" href="https://shopg2.ru/" target="_blank" rel="noopener noreferrer" aria-label="Открыть магазин одежды G2 в новой вкладке">
-                        <div class="browser-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span>g2 / independent clothing</span><span>↗</span></div>
-                        <div class="preview-image"><img src="assets/g2.jpg" width="1280" height="720" alt="Сайт G2: чёрно-белая витрина независимого бренда одежды" data-preload decoding="async" /></div>
+                        <div class="browser-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span>g2 / independent clothing</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></div>
+                        <div class="preview-image"><img src="assets/g2.jpg" width="1280" height="720" alt="Сайт G2: чёрно-белая витрина независимого бренда одежды" loading="lazy" decoding="async" /></div>
                       </a>
-                      <figcaption><span>Форма. Фактура. Свобода.</span><span class="mono">01 — G2</span></figcaption>
+                      <figcaption><span>Форма. Фактура. Свобода.</span><span class="mono">01 / G2</span></figcaption>
                     </figure>
                   </div>
                   <div class="work-baseline"><span>Адаптация для портфолио</span><span class="mono">МОНОХРОМ / FASHION E-COMMERCE</span></div>
@@ -192,7 +202,7 @@
                         href="https://skrlv.github.io/forma-architecture-demo/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        >Открыть сайт <span aria-hidden="true">↗</span></a
+                        >Открыть сайт <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></a
                       >
                     </div>
                     <figure class="project-figure">
@@ -204,21 +214,17 @@
                         aria-label="Открыть сайт архитектурного бюро Форма в новой вкладке"
                         ><div class="browser-bar" aria-hidden="true">
                           <span class="window-dots"><i></i><i></i><i></i></span
-                          ><span>forma / architecture</span><span>↗</span>
+                          ><span>forma / architecture</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg>
                         </div>
                         <div class="preview-image">
-                          <img
-                            src="assets/forma.jpg"
-                            width="1280"
-                            height="720"
-                            alt="Сайт Форма: строгая типографика и современная архитектура"
-                            data-preload
-                            decoding="async"
-                          /></div
+                          <picture>
+                            <source type="image/webp" srcset="assets/previews/forma-640.webp 640w, assets/previews/forma-1280.webp 1280w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 94vw, (min-width: 1500px) 800px, 55vw" />
+                            <img src="assets/forma.jpg?v=arsan-grid" width="1280" height="720" alt="Сайт Форма: строгая типографика и современная архитектура" loading="lazy" decoding="async" />
+                          </picture></div
                       ></a>
                       <figcaption>
                         <span>Чистая геометрия. Чёткий ритм.</span
-                        ><span class="mono">02 — ФОРМА</span>
+                        ><span class="mono">02 / ФОРМА</span>
                       </figcaption>
                     </figure>
                   </div>
@@ -262,7 +268,7 @@
                         href="https://skrlv.github.io/tishe-retreat-demo/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        >Открыть сайт <span aria-hidden="true">↗</span></a
+                        >Открыть сайт <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></a
                       >
                     </div>
                     <figure class="project-figure">
@@ -274,21 +280,17 @@
                         aria-label="Открыть сайт бутик-отеля Тише в новой вкладке"
                         ><div class="browser-bar" aria-hidden="true">
                           <span class="window-dots"><i></i><i></i><i></i></span
-                          ><span>tishe / retreat</span><span>↗</span>
+                          ><span>tishe / retreat</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg>
                         </div>
                         <div class="preview-image">
-                          <img
-                            src="assets/tishe.jpg"
-                            width="1280"
-                            height="720"
-                            alt="Сайт Тише: лесная палитра и атмосферный горный пейзаж"
-                            data-preload
-                            decoding="async"
-                          /></div
+                          <picture>
+                            <source type="image/webp" srcset="assets/previews/tishe-640.webp 640w, assets/previews/tishe-1280.webp 1280w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 94vw, (min-width: 1500px) 800px, 55vw" />
+                            <img src="assets/tishe.jpg?v=arsan-grid" width="1280" height="720" alt="Сайт Тише: лесная палитра и атмосферный горный пейзаж" loading="lazy" decoding="async" />
+                          </picture></div
                       ></a>
                       <figcaption>
                         <span>Меньше шума. Больше ощущения.</span
-                        ><span class="mono">03 — ТИШЕ</span>
+                        ><span class="mono">03 / ТИШЕ</span>
                       </figcaption>
                     </figure>
                   </div>
@@ -332,7 +334,7 @@
                         href="https://skrlv.github.io/obekt-design-demo/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        >Открыть сайт <span aria-hidden="true">↗</span></a
+                        >Открыть сайт <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></a
                       >
                     </div>
                     <figure class="project-figure">
@@ -344,21 +346,17 @@
                         aria-label="Открыть магазин мебели Объект в новой вкладке"
                         ><div class="browser-bar" aria-hidden="true">
                           <span class="window-dots"><i></i><i></i><i></i></span
-                          ><span>obekt / objects</span><span>↗</span>
+                          ><span>obekt / objects</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg>
                         </div>
                         <div class="preview-image">
-                          <img
-                            src="assets/obekt.jpg"
-                            width="1280"
-                            height="720"
-                            alt="Сайт Объект: минималистичная мебельная галерея с кобальтовым акцентом"
-                            data-preload
-                            decoding="async"
-                          /></div
+                          <picture>
+                            <source type="image/webp" srcset="assets/previews/obekt-640.webp 640w, assets/previews/obekt-1280.webp 1280w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 94vw, (min-width: 1500px) 800px, 55vw" />
+                            <img src="assets/obekt.jpg?v=arsan-grid" width="1280" height="720" alt="Сайт Объект: минималистичная мебельная галерея с кобальтовым акцентом" loading="lazy" decoding="async" />
+                          </picture></div
                       ></a>
                       <figcaption>
                         <span>Точный акцент меняет всё.</span
-                        ><span class="mono">04 — ОБЪЕКТ</span>
+                        ><span class="mono">04 / ОБЪЕКТ</span>
                       </figcaption>
                     </figure>
                   </div>
@@ -402,7 +400,7 @@
                         href="https://skrlv.github.io/pauza-coffee-demo/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        >Открыть сайт <span aria-hidden="true">↗</span></a
+                        >Открыть сайт <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></a
                       >
                     </div>
                     <figure class="project-figure">
@@ -414,21 +412,17 @@
                         aria-label="Открыть сайт кофейни Пауза в новой вкладке"
                         ><div class="browser-bar" aria-hidden="true">
                           <span class="window-dots"><i></i><i></i><i></i></span
-                          ><span>pauza / coffee</span><span>↗</span>
+                          ><span>pauza / coffee</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg>
                         </div>
                         <div class="preview-image">
-                          <img
-                            src="assets/pauza.jpg"
-                            width="1280"
-                            height="720"
-                            alt="Сайт Пауза: кофейная афиша в кремовой и винной палитре"
-                            data-preload
-                            decoding="async"
-                          /></div
+                          <picture>
+                            <source type="image/webp" srcset="assets/previews/pauza-640.webp 640w, assets/previews/pauza-1280.webp 1280w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 94vw, (min-width: 1500px) 800px, 55vw" />
+                            <img src="assets/pauza.jpg?v=arsan-grid" width="1280" height="720" alt="Сайт Пауза: кофейная афиша в кремовой и винной палитре" loading="lazy" decoding="async" />
+                          </picture></div
                       ></a>
                       <figcaption>
                         <span>Немного кофе. Больше радости.</span
-                        ><span class="mono">05 — ПАУЗА</span>
+                        ><span class="mono">05 / ПАУЗА</span>
                       </figcaption>
                     </figure>
                   </div>
@@ -459,7 +453,7 @@
                         >
                       </h2>
                       <p>
-                        Сложное — сделать простым. Сервисный сайт с
+                        Сервис уборки с
                         калькулятором стоимости, демо-заявкой и личным
                         кабинетом.
                       </p>
@@ -473,7 +467,7 @@
                         href="https://skrlv.github.io/chisto-cleaning-demo/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        >Открыть сайт <span aria-hidden="true">↗</span></a
+                        >Открыть сайт <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></a
                       >
                     </div>
                     <figure class="project-figure">
@@ -485,21 +479,17 @@
                         aria-label="Открыть сайт клининга Чисто в новой вкладке"
                         ><div class="browser-bar" aria-hidden="true">
                           <span class="window-dots"><i></i><i></i><i></i></span
-                          ><span>chisto / service</span><span>↗</span>
+                          ><span>chisto / service</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg>
                         </div>
                         <div class="preview-image">
-                          <img
-                            src="assets/chisto.jpg"
-                            width="1280"
-                            height="720"
-                            alt="Сайт Чисто: аккуратный сервисный интерфейс с бирюзовым и лаймовым акцентами"
-                            data-preload
-                            decoding="async"
-                          /></div
+                          <picture>
+                            <source type="image/webp" srcset="assets/previews/chisto-640.webp 640w, assets/previews/chisto-1280.webp 1280w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 94vw, (min-width: 1500px) 800px, 55vw" />
+                            <img src="assets/chisto.jpg?v=arsan-grid" width="1280" height="720" alt="Сайт Чисто: аккуратный сервисный интерфейс с бирюзовым и лаймовым акцентами" loading="lazy" decoding="async" />
+                          </picture></div
                       ></a>
                       <figcaption>
                         <span>Каждая деталь работает на ясность.</span
-                        ><span class="mono">06 — ЧИСТО</span>
+                        ><span class="mono">06 / ЧИСТО</span>
                       </figcaption>
                     </figure>
                   </div>
@@ -525,17 +515,20 @@
                         <li>Автопарк</li><li>Бронирование</li><li>Мобильная CRM</li>
                       </ul>
                       <div class="project-actions">
-                        <a class="project-link" href="https://skrlv.github.io/nurislam-rental-demo/" target="_blank" rel="noopener noreferrer">Открыть сайт <span aria-hidden="true">↗</span></a>
-                        <a class="project-link" href="https://skrlv.github.io/nurislam-rental-demo/crm.html" target="_blank" rel="noopener noreferrer">Открыть CRM <span aria-hidden="true">↗</span></a>
+                        <a class="project-link" href="https://skrlv.github.io/nurislam-rental-demo/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></a>
+                        <a class="project-link" href="https://skrlv.github.io/nurislam-rental-demo/crm.html" target="_blank" rel="noopener noreferrer">Открыть CRM <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg></a>
                       </div>
                     </div>
                     <figure class="project-figure">
                       <a class="preview-link" href="https://skrlv.github.io/nurislam-rental-demo/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демо сайта аренды Nurislam в новой вкладке">
                         <div class="browser-bar" aria-hidden="true">
-                          <span class="window-dots"><i></i><i></i><i></i></span><span>nurislam / rental</span><span>↗</span>
+                          <span class="window-dots"><i></i><i></i><i></i></span><span>nurislam / rental</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-open"></use></svg>
                         </div>
                         <div class="preview-image">
-                          <img src="assets/nurislam.jpg?v=mobile-crm" width="1280" height="720" alt="Сайт аренды Nurislam и календарь бронирований в мобильной CRM" data-preload decoding="async" />
+                          <picture>
+                            <source type="image/webp" srcset="assets/previews/nurislam-640.webp 640w, assets/previews/nurislam-1280.webp 1280w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 94vw, (min-width: 1500px) 800px, 55vw" />
+                            <img src="assets/nurislam.jpg?v=arsan-grid" width="1280" height="720" alt="Сайт аренды Nurislam и календарь бронирований в мобильной CRM" loading="lazy" decoding="async" />
+                          </picture>
                         </div>
                       </a>
                       <figcaption><span>Сайт для клиента и календарь для менеджера</span><span class="mono">07 / NURISLAM</span></figcaption>
@@ -572,16 +565,16 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         >Написать в Telegram
-                        <span aria-hidden="true">↗</span></a
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plane"></use></svg></a
                       ><span class="contact-handle">@playboi_cartll</span>
                     </div>
                   </div>
                   <div class="contact-footer">
                     <p>
-                      G2 — магазин одежды.<br />Ещё шесть работ — самостоятельные демо-концепты.
+                      G2: действующий магазин одежды.<br />Ещё шесть работ созданы как демо-проекты.
                     </p>
                     <span class="logo"
-                      >ARSAN<span aria-hidden="true">✳</span></span
+                      >ARSAN<svg class="ui-icon brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg></span
                     ><span class="mono">2026</span>
                   </div>
                 </div>
@@ -597,6 +590,11 @@
           ><span class="position-divider">/</span><span>09</span
           ><span class="current-label" id="current-label">Начало</span>
         </div>
+        <label class="project-picker">
+          <span class="sr-only">Перейти к разделу портфолио</span>
+          <select id="project-picker"></select>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-select"></use></svg>
+        </label>
         <nav class="screen-nav" aria-label="Переход к экрану">
           <a href="#intro" data-goto="0" aria-label="Начало" aria-current="step"><span>01</span></a>
           <a href="#g2" data-goto="1" aria-label="G2"><span>02</span></a>
@@ -610,9 +608,10 @@
         </nav>
         <div class="navigation-actions">
           <button type="button" id="view-toggle" aria-pressed="false">
-            Списком</button
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use id="view-icon" href="#i-list"></use></svg>
+            <span id="view-label">Списком</span></button
           ><span class="scroll-hint" id="scroll-hint"
-            >Листайте вниз <span aria-hidden="true">↘</span></span
+            >Листайте вниз <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-down"></use></svg></span
           ><button
             class="nav-arrow"
             type="button"
@@ -620,14 +619,14 @@
             aria-label="Предыдущий экран"
             disabled
           >
-            ←</button
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg></button
           ><button
             class="nav-arrow"
             type="button"
             id="next"
             aria-label="Следующий экран"
           >
-            →
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-forward"></use></svg>
           </button>
         </div>
         <div class="journey-progress" aria-hidden="true">

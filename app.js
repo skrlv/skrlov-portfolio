@@ -16,6 +16,11 @@ const navLinks = [...document.querySelectorAll(".screen-nav [data-goto]")];
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const viewToggle = document.querySelector("#view-toggle");
+const viewLabel = document.querySelector("#view-label");
+const viewIcon = document.querySelector("#view-icon");
+const picker = document.querySelector("#project-picker");
+for (const panel of panels) picker.add(new Option(panel.dataset.label, panel.id));
+picker.addEventListener("change", () => goTo(picker.selectedIndex, { focus: true }));
 const number = document.querySelector("#current-number");
 const label = document.querySelector("#current-label");
 const progressBar = document.querySelector("#journey-progress");
@@ -41,6 +46,7 @@ const interactive = (element) =>
   element instanceof Element &&
   !!element.closest('input,textarea,select,[contenteditable="true"]');
 const heading = (panel) => panel.querySelector("h1,h2");
+const galleryMinimumHeight = () => (innerWidth <= 600 ? 640 : innerWidth <= 900 ? 760 : 560);
 const measuredHeight = () =>
   window.visualViewport
     ? Math.round(window.visualViewport.height)
@@ -65,6 +71,7 @@ function setPanel(nextIndex, announce = false) {
   });
   number.textContent = String(index + 1).padStart(2, "0");
   label.textContent = panels[index].dataset.label;
+  picker.selectedIndex = index;
   previous.disabled = index === 0;
   next.disabled = index === panels.length - 1;
   if (focusInsideOld && old !== panels[index] && isHorizontal) {
@@ -101,10 +108,11 @@ function render() {
     panels.forEach((panel, i) => {
       if (panel.offsetTop <= middle) current = i;
     });
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = panels.length - 1;
     setPanel(current, false);
     if (
       pendingTarget !== null &&
-      Math.abs(scrollY - panels[pendingTarget].offsetTop) < 2
+      Math.abs(scrollY - listTop(pendingTarget)) < 2
     )
       pendingTarget = null;
     progressBar.style.transform = `scaleX(${current / (panels.length - 1)})`;
@@ -144,6 +152,15 @@ function schedule() {
     }, 240);
 }
 
+function listTop(target) {
+  if (!target) return 0;
+  const panel = panels[target];
+  const top = scrollY + panel.getBoundingClientRect().top;
+  const headerOffset = parseFloat(getComputedStyle(panel).scrollMarginTop);
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  return clamp(top - headerOffset, 0, maxScroll);
+}
+
 function setup({ preserve = true, keepProgress = false } = {}) {
   clearTimeout(snapTimer);
   const active = pendingTarget ?? index;
@@ -151,9 +168,9 @@ function setup({ preserve = true, keepProgress = false } = {}) {
     ? scrollProgress(scrollY, stageTop, metrics.scrollDistance)
     : active / (panels.length - 1);
   const height = measuredHeight();
-  const minimumHeight = innerWidth <= 600 ? 640 : innerWidth <= 900 ? 760 : 560;
+  const minimumHeight = galleryMinimumHeight();
   isHorizontal =
-    (listPreference ?? !reduced.matches) && height >= minimumHeight;
+    (listPreference ?? (innerWidth > 900 && !reduced.matches)) && height >= minimumHeight;
   root.classList.toggle("is-horizontal", isHorizontal);
   root.classList.toggle("is-list", !isHorizontal);
   root.style.setProperty("--vh", `${height}px`);
@@ -161,7 +178,8 @@ function setup({ preserve = true, keepProgress = false } = {}) {
   root.style.setProperty("--stage-height", `${metrics.stageHeight}px`);
   stageTop = stage.getBoundingClientRect().top + scrollY;
   viewToggle.hidden = height < minimumHeight;
-  viewToggle.textContent = isHorizontal ? "Списком" : "Галереей";
+  viewLabel.textContent = isHorizontal ? "Списком" : "Галереей";
+  viewIcon.setAttribute("href", isHorizontal ? "#i-list" : "#i-gallery");
   viewToggle.setAttribute("aria-pressed", String(!isHorizontal));
   viewToggle.setAttribute(
     "aria-label",
@@ -190,7 +208,7 @@ function setup({ preserve = true, keepProgress = false } = {}) {
         behavior: "instant",
       });
     else
-      window.scrollTo({ top: panels[active].offsetTop, behavior: "instant" });
+      window.scrollTo({ top: listTop(active), behavior: "instant" });
   }
   previousWidth = innerWidth;
   previousHeight = height;
@@ -204,7 +222,7 @@ function goTo(target, { focus = false, updateHash = true } = {}) {
   pendingTarget = to;
   const top = isHorizontal
     ? scrollForPanel(to, panels.length, stageTop, metrics.scrollDistance)
-    : panels[to].offsetTop;
+    : listTop(to);
   clearTimeout(snapTimer);
   window.scrollTo({
     top,
@@ -221,16 +239,14 @@ function goTo(target, { focus = false, updateHash = true } = {}) {
 
 document.addEventListener("click", (event) => {
   const anchor = event.target.closest("[data-goto]");
-  if (!anchor) return;
+  if (!anchor || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  goTo(Number(anchor.dataset.goto), {
-    focus: anchor.classList.contains("skip-link"),
-  });
+  goTo(Number(anchor.dataset.goto), { focus: event.detail === 0 });
 });
 previous.addEventListener("click", () => goTo(index - 1));
 next.addEventListener("click", () => goTo(index + 1));
 viewToggle.addEventListener("click", () => {
-  listPreference = isHorizontal ? false : true;
+  listPreference = !isHorizontal;
   setup();
 });
 document.querySelector(".skip-link").addEventListener("click", (event) => {
@@ -286,6 +302,14 @@ function resize() {
       Math.abs(h - previousHeight) < 2
     )
       return;
+    if (!isHorizontal && innerWidth <= 900 && innerWidth === previousWidth && !listPreference) {
+      // Changes in mobile browser chrome should not move the reader to a new section.
+      previousHeight = h;
+      root.style.setProperty("--vh", h + "px");
+      viewToggle.hidden = h < galleryMinimumHeight();
+      schedule();
+      return;
+    }
     setup({ keepProgress: true });
   }, 100);
 }
@@ -391,36 +415,25 @@ if (startPanel >= 0) {
           stageTop,
           metrics.scrollDistance,
         )
-      : panels[startPanel].offsetTop,
+      : listTop(startPanel),
     behavior: "instant",
   });
   render();
 }
-app.inert = true;
 document.querySelector("#skip-loader").addEventListener("click", finishLoader);
-const previews = [...document.querySelectorAll("img[data-preload]")];
-let loaded = 1;
-const total = previews.length + 1;
-meter(loaded / total);
-const readiness = Promise.allSettled(
-  previews.map(async (image) => {
+if (innerWidth <= 900 || reduced.matches || startPanel > 0) {
+  finishLoader();
+} else {
+  app.inert = true;
+  const featured = [...document.querySelectorAll(".intro-projects img")];
+  let loaded = 0;
+  const readiness = Promise.allSettled(featured.map(async image => {
     try {
-      if (image.decode) await image.decode();
-      else if (!image.complete)
-        await new Promise((resolve) => {
-          image.addEventListener("load", resolve, { once: true });
-          image.addEventListener("error", resolve, { once: true });
-        });
+      await image.decode();
     } finally {
-      meter(++loaded / total);
+      meter(++loaded / featured.length);
     }
-  }),
-);
-const minimum = new Promise((resolve) =>
-  setTimeout(resolve, reduced.matches ? 0 : 1150),
-);
-Promise.race([
-  Promise.all([readiness, minimum]),
-  new Promise((resolve) => setTimeout(resolve, 3000)),
-]).then(finishLoader);
+  }));
+  Promise.race([readiness, new Promise(resolve => setTimeout(resolve, 1200))]).then(finishLoader);
+}
 window.addEventListener("pageshow", schedule);
