@@ -16,14 +16,14 @@ for (const file of ['index.html', 'styles.css', 'app.js', 'scroll-model.mjs']) {
 }
 
 const html = files['index.html'];
-const expectedPanels = ['intro', 'g2', 'forma', 'tishe', 'obekt', 'pauza', 'chisto', 'contact'];
+const expectedPanels = ['intro', 'g2', 'forma', 'tishe', 'obekt', 'pauza', 'chisto', 'nurislam', 'contact'];
 const attribute = (tag, name) => tag.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*["']([^"']*)["']`))?.[1];
 const panelTags = [...html.matchAll(/<section\b[^>]*>/g)]
   .map(match => match[0])
   .filter(tag => attribute(tag, 'class')?.split(/\s+/).includes('panel'));
 const actualPanels = panelTags.map(tag => attribute(tag, 'id'));
 if (JSON.stringify(actualPanels) !== JSON.stringify(expectedPanels)) {
-  errors.push(`Expected the eight portfolio screens in order: ${expectedPanels.join(', ')}; got ${actualPanels.join(', ')}.`);
+  errors.push(`Expected the portfolio screens in order: ${expectedPanels.join(', ')}; got ${actualPanels.join(', ')}.`);
 }
 for (const match of html.matchAll(/<a\b[^>]*\bdata-goto\s*=\s*["'][^"']*["'][^>]*>/g)) {
   const tag = match[0];
@@ -35,7 +35,7 @@ for (const match of html.matchAll(/<a\b[^>]*\bdata-goto\s*=\s*["'][^"']*["'][^>]
 const rail = html.match(/<nav\b[^>]*class\s*=\s*["'][^"']*\bscreen-nav\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
 const railTargets = [...rail.matchAll(/<a\b[^>]*>/g)].map(match => Number(attribute(match[0], 'data-goto')));
 if (railTargets.length !== expectedPanels.length || railTargets.some((target, index) => target !== index)) {
-  errors.push('The navigation rail must link to all eight screens exactly once and in order.');
+  errors.push('The navigation rail must link to all screens exactly once and in order.');
 }
 const ids = [...html.matchAll(/(?:^|\s)id\s*=\s*["']([^"']+)["']/g)].map(match => match[1]);
 const uniqueIds = new Set(ids);
@@ -107,16 +107,16 @@ for (const className of ['project-link', 'preview-link']) {
     errors.push(`G2 storefront link is missing: ${className}`);
   }
 }
-for (const repo of ['forma-architecture-demo', 'tishe-retreat-demo', 'obekt-design-demo', 'pauza-coffee-demo', 'chisto-cleaning-demo']) {
+for (const repo of ['forma-architecture-demo', 'tishe-retreat-demo', 'obekt-design-demo', 'pauza-coffee-demo', 'chisto-cleaning-demo', 'nurislam-rental-demo']) {
   const url = `https://skrlv.github.io/${repo}/`;
   if (!content.includes(url)) errors.push(`Project link is missing: ${url}`);
 }
 if (!content.includes('https://t.me/skrlov')) errors.push('The supplied Telegram contact is missing.');
-for (const image of ['g2', 'forma', 'tishe', 'obekt', 'pauza', 'chisto']) await checkReference(`assets/${image}.jpg`, 'index.html', false);
+for (const image of expectedPanels.slice(1, -1)) await checkReference(`assets/${image}.jpg`, 'index.html', false);
 
 if (errors.length) {
   console.error(`Site validation failed:\n${errors.map(error => `- ${error}`).join('\n')}`);
   process.exitCode = 1;
 } else {
-  console.log(`Site validation passed: ${uniqueIds.size} unique IDs, ${checked.size} local resources, 8 screens, all 6 project links and Telegram contact.`);
+  console.log(`Site validation passed: ${uniqueIds.size} unique IDs, ${checked.size} local resources, ${expectedPanels.length} screens, all ${expectedPanels.length - 2} project links and Telegram contact.`);
 }
