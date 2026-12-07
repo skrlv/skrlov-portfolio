@@ -437,3 +437,39 @@ if (innerWidth <= 900 || reduced.matches || startPanel > 0) {
   Promise.race([readiness, new Promise(resolve => setTimeout(resolve, 1200))]).then(finishLoader);
 }
 window.addEventListener("pageshow", schedule);
+
+const featureLink = document.querySelector(".cover-feature");
+const featureImage = featureLink.querySelector("img");
+let pendingPreview = "pauza";
+async function previewSite(tile) {
+  const key = tile.dataset.preview;
+  pendingPreview = key;
+  const source = tile.dataset.image;
+  if (featureImage.getAttribute("src") === source) return;
+  const next = new Image();
+  next.src = source;
+  try { await next.decode(); } catch { return; }
+  if (pendingPreview !== key) return;
+  const previous = featureLink.querySelector(".outgoing-print");
+  previous?.remove();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const old = featureImage.cloneNode();
+    old.className = "outgoing-print";
+    old.alt = "";
+    featureLink.append(old);
+    const wipe = old.animate([{clipPath:"inset(0 0 0 0)"},{clipPath:"inset(0 0 100% 0)"}],
+      {duration:420,easing:"cubic-bezier(.2,.74,.2,1)"});
+    wipe.finished.then(() => old.remove(), () => old.remove());
+  }
+  featureImage.src = source;
+  const name = tile.querySelector("span").firstChild.textContent;
+  featureLink.querySelector("b").textContent = name;
+  featureLink.querySelector("small").textContent = tile.dataset.caption;
+  featureLink.href = "#" + key;
+  featureLink.dataset.goto = tile.dataset.panel;
+  featureLink.setAttribute("aria-label", "Открыть проект " + name);
+}
+for (const tile of document.querySelectorAll("[data-preview]")) {
+  tile.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") previewSite(tile); });
+  tile.addEventListener("focus", () => previewSite(tile));
+}

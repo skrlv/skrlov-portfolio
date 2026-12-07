@@ -32,3 +32,30 @@
   .cover-feature img { transition: transform .38s ease-out; }
   .cover-feature:hover img { transform: scale(1.025); }
 }
+
+.intro-inner .cover-feature { isolation: isolate; background: #491b23; }
+.cover-feature::after { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg,#171713bb,transparent 73%),linear-gradient(0deg,#23161288,transparent 55%); }
+.cover-feature .feature-label { z-index: 3; left: auto; right: 14px; bottom: 12px; border: 1px solid #ede8d8a6; color: #fffcef; background: #1b1a17cf; }
+.feature-label small { color: #ece5d3; }
+.cover-feature img { object-position: 56% 50%; }
+.intro-projects { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 8px; }
+.intro-projects .project-tile { display: block; padding: 0; border: 0; border-top: 1px solid #888576; text-decoration: none; }
+.project-tile img { display: block; width: 100%; height: clamp(34px,5.5vh,60px); object-fit: cover; }
+.project-tile > span { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; color: #f7f4e8; font-size: 14px; }
+.project-tile i { color: #e0c28f; font-style: normal; }
+@media(min-width:901px) {
+  .intro-inner .signature, .intro-inner .cover-feature { grid-row: 2; grid-column: 1/-1; }
+  .intro-inner .signature { position: relative; align-self: end; z-index: 4; pointer-events: none; color: #fff9e7; padding: 0 2% 1.3%; font-size: clamp(84px,min(16vw,26vh),290px); }
+  .intro-inner .cover-feature { max-width: none; }
+}
+@media(max-width:900px) {
+  .intro-inner .signature { font-size: clamp(64px,18vw,130px); }
+  .intro-projects { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+  .intro-projects .project-tile img { height: clamp(36px,8vw,75px); }
+  .is-horizontal .intro-projects { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .is-horizontal .project-tile > span { font-size: 11px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .cover-feature .outgoing-print { z-index: 1; }
+  .cover-feature:hover img { transform: none; }
+}
