@@ -1,6 +1,6 @@
 # Портфолио ARSAN
 
-[Открыть сайты в портфолио ARSAN ↗](https://skrlv.github.io/skrlov-portfolio/)
+[Открыть сайты в портфолио ARSAN](https://skrlv.github.io/skrlov-portfolio/)
 
 Главный пример — Nurislam. Посетитель подбирает автомобиль и даты, менеджер работает с заявкой в календаре. [Сайт автопроката](https://skrlv.github.io/nurislam-rental-demo/) · [Календарь менеджера](https://skrlv.github.io/nurislam-rental-demo/crm.html)
 
