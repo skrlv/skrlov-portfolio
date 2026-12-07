@@ -12,7 +12,7 @@
   --muted: #929292;
   --line: #2b2b2b;
   --accent: #f3f2ee;
-  --gutter: clamp(22px, 4.1vw, 76px);
+  --gutter: max(clamp(22px, 4.1vw, 76px), calc((100vw - 1600px) / 2));
   --header: 84px;
   --footer: 78px;
   --vh: 100svh;
@@ -1733,4 +1733,14 @@ html:not(.js) .navigation-actions {
 @media (hover: none) { .preview-image img { filter: none; } }
 @media (prefers-reduced-motion: reduce) {
   .ui-icon, .preview-link, .preview-image img { transition: none !important; }
+}
+
+@media (min-width: 901px) {
+  .intro-inner, .work-inner { --track-gap: clamp(16px, 2vw, 32px); }
+  .intro-projects, .intro-bottom, .work-layout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--track-gap);
+  }
+  .intro-bottom h2 { grid-column: span 2; }
+  .work-layout .project-figure { grid-column: span 2; margin-inline: 0; }
 }
