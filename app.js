@@ -440,7 +440,7 @@ window.addEventListener("pageshow", schedule);
 
 const featureLink = document.querySelector(".cover-feature");
 const featureImage = featureLink.querySelector("img");
-let pendingPreview = "pauza";
+let pendingPreview = "nurislam";
 async function previewSite(tile) {
   const key = tile.dataset.preview;
   pendingPreview = key;

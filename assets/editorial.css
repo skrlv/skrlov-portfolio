@@ -59,3 +59,9 @@
   .cover-feature .outgoing-print { z-index: 1; }
   .cover-feature:hover img { transform: none; }
 }
+
+.cover-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px 15px; }
+.flagship-link { display:inline-flex; align-items:center; gap:12px; min-height:42px; padding:8px 13px; font-weight:600; line-height:1.15; text-decoration:none; background:#edddbf; color:#211c16; }
+.cover-links .text-button { min-height:42px; }
+.flagship-link:hover { background:#fff0d0; color:#191812; }
+.flagship-link:focus-visible { outline:3px solid #fff3dd; outline-offset:3px; }

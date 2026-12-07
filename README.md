@@ -2,7 +2,11 @@
 
 [Открыть сайты в портфолио ARSAN ↗](https://skrlv.github.io/skrlov-portfolio/)
 
-[![Шесть демо в браузере — Форма, Тише, Объект, Пауза, Чисто и Nurislam](assets/previews/showcase-collection.jpg)](https://skrlv.github.io/skrlov-portfolio/)
+Главный пример — Nurislam. Посетитель подбирает автомобиль и даты, менеджер работает с заявкой в календаре. [Сайт автопроката](https://skrlv.github.io/nurislam-rental-demo/) · [Календарь менеджера](https://skrlv.github.io/nurislam-rental-demo/crm.html)
+
+[![Nurislam — сайт и мобильный календарь заявок](assets/previews/nurislam-1280.webp)](https://skrlv.github.io/nurislam-rental-demo/)
+
+[Посмотреть шесть демонстрационных сайтов](https://skrlv.github.io/skrlov-portfolio/)
 
 В портфолио семь работ. На телефоне и планшете они открываются вертикальным списком, на широком экране доступны в горизонтальной галерее.
 
